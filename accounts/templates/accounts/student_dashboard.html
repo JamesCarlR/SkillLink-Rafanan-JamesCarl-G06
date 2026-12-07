@@ -1,17 +1,160 @@
 {% extends 'base.html' %}
 {% block title %}Dashboard - SkillLink{% endblock %}
+
 {% block content %}
+<style>
+    /* Dashboard specific styles */
+    .dash-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .dash-header h1 {
+        font-size: 2.2rem;
+        color: #0f172a;
+        margin-bottom: 8px;
+        font-weight: 800;
+    }
+    .dash-header p {
+        color: #64748b;
+        font-size: 1.1rem;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .dash-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 30px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        border: 1px solid #e2e8f0;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        text-decoration: none;
+        display: block;
+        z-index: 1;
+    }
+
+    .dash-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        border-color: #cbd5e1;
+    }
+
+    /* The decorative circles in the top right */
+    .dash-card::before {
+        content: '';
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 120px;
+        height: 120px;
+        background: #eff6ff; /* Light blue */
+        border-radius: 50%;
+        z-index: -1;
+    }
+
+    .icon-box {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: #fff;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Different icon colors */
+    .bg-blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+    .bg-teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
+    .bg-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+
+    .dash-card h3 {
+        font-size: 1.25rem;
+        color: #0f172a;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .dash-card p {
+        color: #64748b;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 24px;
+    }
+
+    .explore-link {
+        color: #3b82f6;
+        font-weight: 600;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    
+    .explore-link i {
+        font-size: 0.8rem;
+        transition: transform 0.2s;
+    }
+
+    .dash-card:hover .explore-link i {
+        transform: translateX(4px);
+    }
+</style>
+
 <div class="page">
-  <div class="wrap">
-    <div class="card">
-      <h2 style="color:#1a365d;margin-bottom:6px">Welcome, {{ user.first_name|default:user.username }} 👋</h2>
-      <p style="color:#64748b">Share what you know, learn what you need.</p>
-      <div class="tiles">
-        <a class="tile" href="{% url 'skill-list' %}"><b>📚</b><span>Skill Board</span></a>
-        <a class="tile" href="{% url 'skill-create' %}"><b>➕</b><span>Post a Skill</span></a>
-        <a class="tile" href="{% url 'accounts:profile' %}"><b>👤</b><span>My Profile</span></a>
-      </div>
+    <div class="dash-header">
+        <h1>Welcome, {{ user.first_name|default:user.username }}! 👋</h1>
+        <p>Share what you know, learn what you need.</p>
     </div>
-  </div>
+
+    <div class="dashboard-grid">
+        
+        <!-- Card 1: Skill Board -->
+        <a href="{% url 'skill-list' %}" class="dash-card">
+            <div class="icon-box bg-blue">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+            <h3>Skill Board</h3>
+            <p>Browse skills shared by other students. Find someone who can teach you what you want to learn.</p>
+            <div class="explore-link">
+                Explore Skills <i class="fa-solid fa-arrow-right"></i>
+            </div>
+        </a>
+
+        <!-- Card 2: Post a Skill -->
+        <a href="{% url 'skill-create' %}" class="dash-card">
+            <div class="icon-box bg-teal">
+                <i class="fa-solid fa-plus"></i>
+            </div>
+            <h3>Post a Skill</h3>
+            <p>Share a skill you can teach others. Help your fellow students grow and connect.</p>
+            <div class="explore-link">
+                Post a Skill <i class="fa-solid fa-arrow-right"></i>
+            </div>
+        </a>
+
+        <!-- Card 3: My Profile -->
+        <a href="{% url 'accounts:profile' %}" class="dash-card">
+            <div class="icon-box bg-purple">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <h3>My Profile</h3>
+            <p>View and manage your profile. Update your details and see the skills you've shared.</p>
+            <div class="explore-link">
+                View Profile <i class="fa-solid fa-arrow-right"></i>
+            </div>
+        </a>
+
+    </div>
 </div>
 {% endblock %}
