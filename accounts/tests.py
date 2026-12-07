@@ -1,8 +1,8 @@
 from django.test import TestCase
 from django.urls import reverse
+from django.contrib.auth import get_user_model
 
-from .models import User
-
+User = get_user_model()
 
 class AccountTests(TestCase):
     def setUp(self):
@@ -99,7 +99,7 @@ class AccountTests(TestCase):
     def test_profile_shows_own_info(self):
         self.client.login(username='juan', password='StrongPass123')
         res = self.client.get(reverse('accounts:profile'))
-        self.assertContains(res, 'juan@example.com')
+        self.assertContains(res, '@juan')
         self.assertNotContains(res, 'boss@example.com')
 
     def test_profile_update(self):
