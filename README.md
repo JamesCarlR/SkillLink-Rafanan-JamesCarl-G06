@@ -1,17 +1,15 @@
-# SkillLink
+## Deployment
+The application is deployed live at: **https://skilllink-rafanan-jamescarl-g06.onrender.com/**
 
-**Share What You Know, Learn What You Need.** 
-A web platform where students list skills they can teach and want to learn, then connect with each other.
+## Test Accounts
+| Role | Username | Password |
+| :--- | :--- | :--- |
+| Admin | admin | (Your admin password) |
+| Student | carld | (Your student password) |
 
-## Tech Stack
-- Django (Python)
-- PostgreSQL / Supabase
-- HTML / CSS (Custom UI)
-
-## Setup Instructions
-Follow these steps to run the project locally:
-
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/JamesCarlR/SkillLink-Rafanan-JamesCarl-G06.git
-   cd SkillLink-Rafanan-JamesCarl-G06
+## Deployment Steps (Render + Supabase)
+1. Created a Supabase PostgreSQL database and configured connection strings.
+2. Set up a Render Web Service using gunicorn as the WSGI server.
+3. Added all environment variables (SECRET_KEY, DB credentials) to Render.
+4. Used WhiteNoise to serve static files (`collectstatic`).
+5. Set `DEBUG=False` and configured `ALLOWED_HOSTS`.
