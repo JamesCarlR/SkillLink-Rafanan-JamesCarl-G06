@@ -127,3 +127,14 @@ class AccountTests(TestCase):
             'first_name': 'Hacked', 'last_name': 'Name', 'email': 'juan@example.com'})
         self.admin.refresh_from_db()
         self.assertNotEqual(self.admin.first_name, 'Hacked')
+
+class HomePageTests(TestCase):
+    def test_visitors_see_landing_page(self):
+        res = self.client.get(reverse('accounts:home'))
+        self.assertContains(res, 'Learn what you need')
+
+    def test_logged_in_users_go_to_dashboard(self):
+        User.objects.create_user('juan', 'juan@example.com', 'StrongPass123')
+        self.client.login(username='juan', password='StrongPass123')
+        res = self.client.get(reverse('accounts:home'))
+        self.assertRedirects(res, reverse('accounts:dashboard'), target_status_code=302)

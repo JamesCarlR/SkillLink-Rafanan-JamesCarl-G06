@@ -1,18 +1,15 @@
 {% extends 'base.html' %}
-
+{% block title %}{% if object %}Edit skill{% else %}Post a skill{% endif %}{% endblock %}
 {% block content %}
-<div class="page">
-  <div class="card auth" style="max-width: 500px;">
-    <h2>Post a New Skill</h2>
-    <p class="sub">Fill out the details below to add to the board.</p>
-    
-    <form method="POST" novalidate>
-      {% csrf_token %}
-      {% include 'accounts/_form_fields.html' %}
-      
-      <button type="submit" class="btn btn-primary">Save Skill</button>
-      <a href="{% url 'skill-list' %}" class="cancel">Cancel</a>
-    </form>
-  </div>
+<div class="card card-md">
+  <h2>{% if object %}Edit skill{% else %}Post a skill{% endif %}</h2>
+  <p class="sub">{% if object %}Update your post on the board.{% else %}Tell other students what you can teach or want to learn.{% endif %}</p>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include 'accounts/_form_fields.html' %}
+    <button type="submit" class="btn btn-primary btn-block">{% if object %}Save changes{% else %}Post skill{% endif %}</button>
+    <p class="alt"><a href="{% url 'skill-list' %}">Cancel</a></p>
+  </form>
 </div>
 {% endblock %}

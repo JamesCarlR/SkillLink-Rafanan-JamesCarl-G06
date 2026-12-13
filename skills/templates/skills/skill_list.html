@@ -1,45 +1,41 @@
 {% extends 'base.html' %}
-
+{% block title %}Skill Board{% endblock %}
 {% block content %}
-<div class="page">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <h2>Skill Board</h2>
-        <p>Share What You Know, Learn What You Need.</p>
-      </div>
-      <a href="{% url 'skill-create' %}" class="btn btn-green">+ Post a New Skill</a>
-    </div>
-    
-    <div class="grid">
-      {% for skill in skills %}
-        <div class="skill {% if skill.skill_type == 'TEACH' %}teach{% else %}learn{% endif %}">
-          <span class="badge">
-            {% if skill.skill_type == 'TEACH' %}I can teach{% else %}I want to learn{% endif %}
-          </span>
-          <h3>{{ skill.title }}</h3>
-          <p>{{ skill.description }}</p>
-          
-          <div class="foot">
-            <div class="user">
-              <span class="av">{{ skill.user.username|first|upper }}</span>
-              {{ skill.user.username }}
-            </div>
-            {% if skill.user == request.user %}
-            <div class="acts">
-              <a href="{% url 'skill-update' skill.pk %}">Edit</a>
-              <a href="{% url 'skill-delete' skill.pk %}" class="del">Delete</a>
-            </div>
-            {% endif %}
-          </div>
-        </div>
-      {% empty %}
-        <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #64748b;">
-            <h3>No skills posted yet.</h3>
-            <p>Be the first to share a skill with the community!</p>
-        </div>
-      {% endfor %}
-    </div>
+<div class="head">
+  <div>
+    <h1>Skill Board</h1>
+    <p>Share what you know, learn what you need.</p>
   </div>
+  <a href="{% url 'skill-create' %}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Post a skill</a>
+</div>
+
+<div class="toolbar">
+  <nav class="tabs" aria-label="Filter skills">
+    <a href="?q={{ q }}" class="{% if not type %}active{% endif %}">All</a>
+    <a href="?type=TEACH&q={{ q }}" class="{% if type == 'TEACH' %}active{% endif %}">Can teach</a>
+    <a href="?type=LEARN&q={{ q }}" class="{% if type == 'LEARN' %}active{% endif %}">Want to learn</a>
+  </nav>
+  <form class="search" method="get">
+    {% if type %}<input type="hidden" name="type" value="{{ type }}">{% endif %}
+    <input type="search" name="q" value="{{ q }}" placeholder="Search skills, e.g. Python" aria-label="Search skills">
+    <button class="btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+  </form>
+</div>
+
+<div class="grid">
+  {% for skill in skills %}
+    {% include 'accounts/_skill_card.html' %}
+  {% empty %}
+    <div class="empty">
+      {% if q or type %}
+        <h3>No skills match that</h3>
+        <p>Try another word, or <a href="{% url 'skill-list' %}">clear the filters</a>.</p>
+      {% else %}
+        <h3>No skills posted yet</h3>
+        <p>Be the first to share a skill with everyone.</p>
+        <a href="{% url 'skill-create' %}" class="btn btn-primary">Post a skill</a>
+      {% endif %}
+    </div>
+  {% endfor %}
 </div>
 {% endblock %}

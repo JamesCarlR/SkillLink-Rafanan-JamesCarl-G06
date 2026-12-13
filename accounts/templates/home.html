@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Share what you know{% endblock %}
+{% block content %}
+<section class="hero">
+  <span class="pill"><span class="dot"></span>{{ skill_count }} skill{{ skill_count|pluralize }} posted by {{ student_count }} student{{ student_count|pluralize }}</span>
+  <h1>Share what you know. <em>Learn what you need.</em></h1>
+  <p>SkillLink is a skill board for students. Post something you can teach, ask for something you want to learn, and find a classmate to swap with.</p>
+  <div class="buttons">
+    <a href="{% url 'accounts:register' %}" class="btn btn-primary">Create a free account</a>
+    <a href="{% url 'accounts:login' %}" class="btn">I already have one</a>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="step"><b>1</b><h3>Sign up</h3><p>Make a student account and add your course and a short bio.</p></div>
+  <div class="step"><b>2</b><h3>Post a skill</h3><p>Say what you can teach, like Python or guitar, or what you want to learn.</p></div>
+  <div class="step"><b>3</b><h3>Link up</h3><p>Browse the board, filter by teach or learn, and reach out to a classmate.</p></div>
+</section>
+{% endblock %}

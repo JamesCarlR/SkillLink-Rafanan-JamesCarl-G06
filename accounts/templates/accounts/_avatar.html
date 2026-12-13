@@ -1,0 +1,2 @@
+{% comment %} Shows the user's photo, or their first letter if they have none. Pass u= and size= ("" or "av-lg"). {% endcomment %}
+{% if u.avatar %}<img class="av {{ size }}" src="{{ u.avatar.url }}" alt="">{% else %}<span class="av {{ size }}">{{ u.username|first|upper }}</span>{% endif %}

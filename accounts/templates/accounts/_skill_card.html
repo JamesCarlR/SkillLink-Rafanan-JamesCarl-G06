@@ -1,0 +1,17 @@
+<article class="skill">
+  <span class="badge {{ skill.skill_type|lower }}">{{ skill.get_skill_type_display }}</span>
+  <h3>{{ skill.title }}</h3>
+  <p>{{ skill.description }}</p>
+  <div class="foot">
+    <div class="who">
+      {% include 'accounts/_avatar.html' with u=skill.user size='' %}
+      <div>{{ skill.user.get_full_name|default:skill.user.username }}<small>{{ skill.created_at|date:"M j, g:i A" }}</small></div>
+    </div>
+    {% if skill.user == request.user %}
+      <div class="acts">
+        <a href="{% url 'skill-update' skill.pk %}" aria-label="Edit"><i class="fa-solid fa-pen"></i></a>
+        <a href="{% url 'skill-delete' skill.pk %}" class="del" aria-label="Delete"><i class="fa-solid fa-trash"></i></a>
+      </div>
+    {% endif %}
+  </div>
+</article>

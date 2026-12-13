@@ -1,22 +1,30 @@
 {% extends 'base.html' %}
-{% block title %}Profile - SkillLink{% endblock %}
+{% block title %}Profile{% endblock %}
 {% block content %}
-<div class="page">
-  <div class="card profile">
-    <div class="pic">{{ user.username|first|upper }}</div>
-    <h2>{{ user.get_full_name|default:user.username }}</h2>
-    <p class="un">@{{ user.username }}</p>
-    <span class="role">{{ user.get_role_display }}</span>
-    {% if user.course_year %}<p class="meta">{{ user.course_year }}</p>{% endif %}
-    {% if user.bio %}<p class="bio">{{ user.bio }}</p>{% endif %}
+<div class="card card-md profile">
+  {% include 'accounts/_avatar.html' with u=user size='av-lg' %}
+  <h2>{{ user.get_full_name|default:user.username }}</h2>
+  <p class="muted">@{{ user.username }} · {{ user.get_role_display }}</p>
+  {% if user.course_year or user.contact_number %}
+    <p class="details">{{ user.course_year }}{% if user.course_year and user.contact_number %} · {% endif %}{{ user.contact_number }}</p>
+  {% endif %}
+  {% if user.bio %}<p class="bio">{{ user.bio }}</p>{% endif %}
 
-    <div class="stats">
-      <div><b>{{ teach_count }}</b><small>Can teach</small></div>
-      <div><b>{{ learn_count }}</b><small>Want to learn</small></div>
-    </div>
+  <div class="counts">
+    <div><strong>{{ teach_count }}</strong><span>Can teach</span></div>
+    <div><strong>{{ learn_count }}</strong><span>Want to learn</span></div>
+  </div>
 
-    <a href="{% url 'accounts:profile_edit' %}" class="btn btn-primary" style="margin-top:0">Edit Profile</a>
-    <a href="{% url 'password_reset' %}" class="btn btn-outline">Reset Password</a>
+  <div class="buttons">
+    <a href="{% url 'accounts:profile_edit' %}" class="btn btn-primary">Edit profile</a>
+    <a href="{% url 'password_reset' %}" class="btn">Reset password</a>
   </div>
 </div>
+
+{% if my_skills %}
+  <div class="section-title spaced"><h3>My posts</h3></div>
+  <div class="grid">
+    {% for skill in my_skills %}{% include 'accounts/_skill_card.html' %}{% endfor %}
+  </div>
+{% endif %}
 {% endblock %}
